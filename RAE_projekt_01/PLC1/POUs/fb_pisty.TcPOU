@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.9">
+  <POU Name="fb_pisty" Id="{cf969148-b25f-4519-ae9c-eef94a6b61c9}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK fb_pisty
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+	TON_valec1_V: TON;
+	TON_valec1_Z: TON;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[TON_valec1_V(IN:=gvl.bQ_Tlak1, PT:=T#1S, Q=>gvl.bVysun );
+TON_valec1_Z(IN:= NOT gvl.bQ_Tlak1, PT:=T#1S, Q=>gvl.bZasun );]]></ST>
+    </Implementation>
+    <LineIds Name="fb_pisty">
+      <LineId Id="9" Count="0" />
+      <LineId Id="14" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

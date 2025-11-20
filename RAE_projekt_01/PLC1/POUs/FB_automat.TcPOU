@@ -1,0 +1,365 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.9">
+  <POU Name="FB_automat" Id="{37a8dcc7-b5f7-45cf-9fc1-55e8237cf3e6}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_automat
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+	
+END_VAR
+VAR
+	nStav: UINT :=1;
+	
+	rPozicePist1: REAL;
+	
+	polohuj_osu: FB_presne_polohovat;	
+	fb_pist1: fb_pisty;
+	cti_pozici: FB_cti_pozici;
+	zapis: FB_csv_zapis;
+	
+	TON_VPeci:TON;
+	TON_Ostrik:TON;
+	TON_Ofuk:TON;
+	TON_kyvadlo :TON;
+
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+CASE nStav OF
+
+1: // cekani na tlacitko Start
+IF gvl.bStart THEN
+	TON_VPeci.PT:=1000 * INT_TO_TIME(gvl.i_DelkaPec);
+	TON_Ostrik.PT:=1000 * INT_TO_TIME(gvl.i_DelkaOstrik);
+	TON_Ofuk.PT:=1000 * INT_TO_TIME(gvl.i_DekkaOfuk);
+	TON_kyvadlo.PT:=T#2S;
+	
+	nStav := 99;
+END_IF
+
+99: // vypis do csv soubouru
+	gvl.bNactiCas:=TRUE;
+	zapis();
+	IF NOT gvl.bBusyTime THEN
+	gvl.bOpen_file := TRUE;
+	gvl.sVlastni_text := CONCAT(' Ohrev: ', CONCAT(INT_TO_STRING(gvl.i_DelkaPec), CONCAT('s, Ostrik: ', CONCAT(INT_TO_STRING(gvl.i_DelkaOstrik),CONCAT('s, Ofuk: ', CONCAT(INT_TO_STRING(gvl.i_DekkaOfuk), CONCAT('s, Cykly: ', INT_TO_STRING(gvl.iNastavPocetCyklu))))))));
+	zapis();
+	END_IF
+	IF NOT gvl.bBusy_otevirani AND NOT gvl.bBusyTime THEN
+	gvl.bZapis_do_souboru:= TRUE;
+	zapis();
+	END_IF
+	IF NOT gvl.bBusy_otevirani AND NOT gvl.bBusyZapis AND NOT gvl.bBusyTime THEN
+		gvl.bZapis_do_souboru:= FALSE;
+		gvl.bNactiCas:=FALSE;
+		zapis();
+		nStav:=100;
+	END_IF
+
+100: //vysunuti pneumatickeho valce
+IF NOT gvl.bStop AND (gvl.iNastavPocetCyklu>gvl.iPocetCyklu) THEN
+gvl.bQ_Tlak1:=TRUE;
+fb_pist1();
+
+IF gvl.bVysun THEN
+rPozicePist1 := 200; //500 realne, 200 jen pro vizualizaci
+nStav:=110;
+END_IF
+
+ELSE
+	IF NOT (gvl.iNastavPocetCyklu>gvl.iPocetCyklu) THEN
+		
+		nStav:=102;
+	ELSE
+		nStav:=101;	
+	END_IF
+END_IF
+
+101: // vypis do csv souboru po zmacknuti tlacitka bStop
+	gvl.bStop:=FALSE;
+	gvl.bNactiCas:=TRUE;
+	zapis();
+	IF NOT gvl.bBusyTime THEN
+	gvl.sVlastni_text := 'Preruseno!';
+	gvl.bZapis_do_souboru:= TRUE;
+	zapis();
+	END_IF
+	IF NOT gvl.bBusyZapis AND NOT gvl.bBusyTime THEN
+	gvl.bZavri_soubor := TRUE;
+	zapis();
+	END_IF
+	IF NOT gvl.bBusyZapis AND NOT gvl.bBusyZavirani AND NOT gvl.bBusyTime THEN
+		gvl.bOpen_file := FALSE;
+		gvl.bZapis_do_souboru:= FALSE;
+		gvl.bZavri_soubor := FALSE;
+		gvl.bNactiCas:=FALSE;
+		zapis();
+		nStav:=1;
+	END_IF
+
+102: //vypis do csv souboru po dokonceni stanoveneho poctu cyklu
+	gvl.bStop:=FALSE;
+	gvl.bNactiCas:=TRUE;
+	zapis();
+	IF NOT gvl.bBusyTime THEN
+	gvl.sVlastni_text := 'Dokoncen stanoveny pocet cyklu';
+	gvl.bZapis_do_souboru:= TRUE;
+	zapis();
+	END_IF
+	IF NOT gvl.bBusyZapis AND NOT gvl.bBusyTime THEN
+	gvl.bZavri_soubor := TRUE;
+	zapis();
+	END_IF
+	IF NOT gvl.bBusyZapis AND NOT gvl.bBusyZavirani AND NOT gvl.bBusyTime THEN
+		gvl.bOpen_file := FALSE;
+		gvl.bZapis_do_souboru:= FALSE;
+		gvl.bZavri_soubor := FALSE;
+		gvl.bNactiCas:=FALSE;
+		zapis();
+		nStav:=1;
+	END_IF
+	
+110: //posunuti vzorku na z=-300mm (posun podel ptp osy)
+polohuj_osu(fPosition:=-300 , bExecute:=TRUE);
+cti_pozici();
+IF NOT polohuj_osu.bBusy THEN
+	polohuj_osu(bExecute:=FALSE);
+	nStav:=120;
+END_IF
+
+120: // cekani v peci
+TON_VPeci(IN:=TRUE);
+IF TON_VPeci.Q THEN
+	nStav:=130;
+	TON_VPeci(IN:=FALSE);
+END_IF
+
+130: //zvednuti z pece na -200
+polohuj_osu(fPosition:=-200 , bExecute:=TRUE);
+cti_pozici();
+IF NOT polohuj_osu.bBusy THEN
+	polohuj_osu(bExecute:=FALSE);
+	nStav:=140;
+END_IF
+
+140: //zasunuti valce
+	gvl.bQ_Tlak1:=FALSE;
+	fb_pist1();
+	IF gvl.bZasun THEN
+	rPozicePist1 := 0; 
+	nStav := 150;
+	END_IF
+
+150: //presun na z=-450
+	polohuj_osu(fPosition:=-450 , bExecute:=TRUE);
+	cti_pozici();
+	IF NOT polohuj_osu.bBusy THEN
+		polohuj_osu(bExecute:=FALSE);
+		nStav:=160;
+	END_IF
+	
+160: // ostrik na nastavenou dobu + kyvny pohyb
+TON_Ostrik(IN:=TRUE);
+gvl.bOstrik:= TRUE;
+TON_kyvadlo(IN:=TRUE);
+
+IF TON_kyvadlo.Q AND gvl.kyvadlo THEN
+	gvl.kyvadlo:=FALSE;
+	TON_kyvadlo(IN:=FALSE);
+	TON_kyvadlo(IN:=TRUE);
+END_IF
+
+IF TON_kyvadlo.Q AND NOT gvl.kyvadlo THEN
+	gvl.kyvadlo:=TRUE;
+	TON_kyvadlo(IN:=FALSE);
+	TON_kyvadlo(IN:=TRUE);
+END_IF
+
+IF TON_Ostrik.Q THEN
+	gvl.bOstrik:= FALSE;
+	TON_Ostrik(IN:=FALSE);
+	nStav:=170;
+END_IF
+
+170: //ofuk na nastavenou dobu + kyvny pohyb
+TON_Ofuk(IN:=TRUE);
+gvl.bOfuk:=TRUE;
+TON_kyvadlo(IN:=TRUE);
+
+IF TON_kyvadlo.Q AND gvl.kyvadlo THEN
+	gvl.kyvadlo:=FALSE;
+	TON_kyvadlo(IN:=FALSE);
+	TON_kyvadlo(IN:=TRUE);
+END_IF
+
+IF TON_kyvadlo.Q AND NOT gvl.kyvadlo THEN
+	gvl.kyvadlo:=TRUE;
+	TON_kyvadlo(IN:=FALSE);
+	TON_kyvadlo(IN:=TRUE);
+END_IF
+
+IF TON_Ofuk.Q THEN
+	gvl.bOfuk:=FALSE;
+	TON_Ofuk(IN:=FALSE);
+	TON_kyvadlo(IN:=FALSE);
+	nStav:=180;
+END_IF	
+
+180:
+	polohuj_osu(fPosition:=0 , bExecute:=TRUE);
+	cti_pozici();
+	IF NOT polohuj_osu.bBusy THEN
+
+		
+		polohuj_osu(bExecute:=FALSE);
+		gvl.iPocetCyklu:= gvl.iPocetCyklu+1;
+		nStav:=100;
+	END_IF
+
+END_CASE]]></ST>
+    </Implementation>
+    <LineIds Name="FB_automat">
+      <LineId Id="104" Count="0" />
+      <LineId Id="71" Count="0" />
+      <LineId Id="14" Count="0" />
+      <LineId Id="242" Count="0" />
+      <LineId Id="69" Count="0" />
+      <LineId Id="152" Count="1" />
+      <LineId Id="151" Count="0" />
+      <LineId Id="191" Count="0" />
+      <LineId Id="238" Count="0" />
+      <LineId Id="70" Count="0" />
+      <LineId Id="16" Count="0" />
+      <LineId Id="330" Count="0" />
+      <LineId Id="329" Count="0" />
+      <LineId Id="424" Count="0" />
+      <LineId Id="420" Count="1" />
+      <LineId Id="419" Count="0" />
+      <LineId Id="337" Count="1" />
+      <LineId Id="422" Count="0" />
+      <LineId Id="336" Count="0" />
+      <LineId Id="334" Count="0" />
+      <LineId Id="364" Count="0" />
+      <LineId Id="339" Count="0" />
+      <LineId Id="365" Count="0" />
+      <LineId Id="372" Count="0" />
+      <LineId Id="412" Count="0" />
+      <LineId Id="410" Count="0" />
+      <LineId Id="368" Count="1" />
+      <LineId Id="18" Count="1" />
+      <LineId Id="246" Count="0" />
+      <LineId Id="250" Count="0" />
+      <LineId Id="85" Count="0" />
+      <LineId Id="255" Count="0" />
+      <LineId Id="251" Count="0" />
+      <LineId Id="67" Count="0" />
+      <LineId Id="261" Count="0" />
+      <LineId Id="253" Count="1" />
+      <LineId Id="177" Count="0" />
+      <LineId Id="431" Count="0" />
+      <LineId Id="435" Count="0" />
+      <LineId Id="394" Count="0" />
+      <LineId Id="432" Count="2" />
+      <LineId Id="149" Count="0" />
+      <LineId Id="395" Count="1" />
+      <LineId Id="415" Count="0" />
+      <LineId Id="426" Count="0" />
+      <LineId Id="416" Count="1" />
+      <LineId Id="398" Count="2" />
+      <LineId Id="418" Count="0" />
+      <LineId Id="401" Count="7" />
+      <LineId Id="414" Count="0" />
+      <LineId Id="430" Count="0" />
+      <LineId Id="409" Count="0" />
+      <LineId Id="397" Count="0" />
+      <LineId Id="438" Count="0" />
+      <LineId Id="20" Count="0" />
+      <LineId Id="450" Count="18" />
+      <LineId Id="442" Count="0" />
+      <LineId Id="439" Count="0" />
+      <LineId Id="21" Count="0" />
+      <LineId Id="51" Count="0" />
+      <LineId Id="87" Count="0" />
+      <LineId Id="77" Count="0" />
+      <LineId Id="109" Count="0" />
+      <LineId Id="143" Count="0" />
+      <LineId Id="79" Count="0" />
+      <LineId Id="472" Count="0" />
+      <LineId Id="23" Count="1" />
+      <LineId Id="93" Count="1" />
+      <LineId Id="146" Count="0" />
+      <LineId Id="95" Count="0" />
+      <LineId Id="89" Count="0" />
+      <LineId Id="25" Count="0" />
+      <LineId Id="107" Count="0" />
+      <LineId Id="97" Count="0" />
+      <LineId Id="99" Count="0" />
+      <LineId Id="114" Count="0" />
+      <LineId Id="142" Count="0" />
+      <LineId Id="98" Count="0" />
+      <LineId Id="471" Count="0" />
+      <LineId Id="27" Count="0" />
+      <LineId Id="256" Count="0" />
+      <LineId Id="112" Count="0" />
+      <LineId Id="258" Count="2" />
+      <LineId Id="257" Count="0" />
+      <LineId Id="28" Count="1" />
+      <LineId Id="115" Count="2" />
+      <LineId Id="119" Count="0" />
+      <LineId Id="141" Count="0" />
+      <LineId Id="30" Count="0" />
+      <LineId Id="470" Count="0" />
+      <LineId Id="31" Count="0" />
+      <LineId Id="120" Count="0" />
+      <LineId Id="128" Count="0" />
+      <LineId Id="187" Count="0" />
+      <LineId Id="195" Count="0" />
+      <LineId Id="194" Count="0" />
+      <LineId Id="196" Count="0" />
+      <LineId Id="223" Count="0" />
+      <LineId Id="232" Count="0" />
+      <LineId Id="197" Count="0" />
+      <LineId Id="199" Count="2" />
+      <LineId Id="213" Count="0" />
+      <LineId Id="233" Count="0" />
+      <LineId Id="198" Count="0" />
+      <LineId Id="186" Count="0" />
+      <LineId Id="123" Count="0" />
+      <LineId Id="130" Count="0" />
+      <LineId Id="144" Count="0" />
+      <LineId Id="124" Count="0" />
+      <LineId Id="32" Count="0" />
+      <LineId Id="469" Count="0" />
+      <LineId Id="33" Count="0" />
+      <LineId Id="125" Count="0" />
+      <LineId Id="129" Count="0" />
+      <LineId Id="236" Count="0" />
+      <LineId Id="205" Count="2" />
+      <LineId Id="216" Count="0" />
+      <LineId Id="234" Count="0" />
+      <LineId Id="208" Count="3" />
+      <LineId Id="215" Count="0" />
+      <LineId Id="235" Count="0" />
+      <LineId Id="228" Count="0" />
+      <LineId Id="203" Count="0" />
+      <LineId Id="126" Count="0" />
+      <LineId Id="131" Count="0" />
+      <LineId Id="145" Count="0" />
+      <LineId Id="202" Count="0" />
+      <LineId Id="127" Count="0" />
+      <LineId Id="34" Count="0" />
+      <LineId Id="133" Count="0" />
+      <LineId Id="132" Count="0" />
+      <LineId Id="135" Count="2" />
+      <LineId Id="265" Count="0" />
+      <LineId Id="294" Count="0" />
+      <LineId Id="139" Count="0" />
+      <LineId Id="147" Count="0" />
+      <LineId Id="140" Count="0" />
+      <LineId Id="134" Count="0" />
+      <LineId Id="35" Count="0" />
+      <LineId Id="9" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

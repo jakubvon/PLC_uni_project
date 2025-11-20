@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.9">
+  <GVL Name="GVL" Id="{b144912e-ea5a-4691-9155-c0bd20f46457}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	//HW vstupy
+	bStart AT%I* : BOOL := FALSE;	//zacnout cyklus on/off
+	bStop AT%I* : BOOL := FALSE;	// skoncit cyklus on/off
+	
+	//HW vystupy
+	bQ_Tlak1 AT%Q* : BOOL;			//tlak->horizontalni pneupohon
+	kyvadlo AT%Q*: BOOL := FALSE; //tlak->kyvny pneupohon
+	
+	realPozice AT%Q* : LREAL; //pozice PTP osy
+	
+	bOstrik AT%Q* : BOOL;	//ostrik on/off
+	bOfuk AT%Q* : BOOL;		//ostrik on/off
+	
+	//SW promenne
+	
+	iNastavPocetCyklu : INT :=3;
+	iPocetCyklu : INT;
+	
+	sVlastni_text : STRING ;
+	bOpen_file : BOOL :=FALSE;
+	bZapis_do_souboru : BOOL :=FALSE;
+	bZavri_soubor : BOOL :=FALSE;
+	
+	bVysun : BOOL :=FALSE;
+	bZasun : BOOL :=TRUE;
+	
+	Axis1:AXIS_REF;
+	
+	i_DelkaPec: INT := 5 ;
+	i_DelkaOstrik: INT := 2;
+	i_DekkaOfuk: INT := 5;
+	
+	bBusyZapis: BOOL;
+	bBusy_otevirani: BOOL;
+	bBusyZavirani: BOOL;
+	bNactiCas: BOOL:=FALSE;
+	bBusyTime: BOOL;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

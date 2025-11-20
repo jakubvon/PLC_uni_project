@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.9">
+  <POU Name="MAIN" Id="{c14a2e22-2589-48e7-ad8d-fb222d9a263b}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+	aktivuj_osu: FB_aktivuj_osu;
+	automat: FB_automat;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[aktivuj_osu(bEnable:= , fOverride:= ); //defaultně nastaveno true a 100
+automat();]]></ST>
+    </Implementation>
+    <LineIds Name="MAIN">
+      <LineId Id="21" Count="0" />
+      <LineId Id="15" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

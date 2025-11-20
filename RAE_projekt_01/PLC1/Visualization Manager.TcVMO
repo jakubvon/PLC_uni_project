@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.9">
+  <VisuManager Name="Visualization Manager" Id="{31ce80ea-7b1a-4fc7-a8ca-af897ce93f71}">
+    <XmlArchive>
+      <Data>
+        <o xml:space="preserve" t="VisualManagerObject">
+          <v n="UseUnicodeStrings" t="UnicodeSupport">Undefined</v>
+          <o n="ViewSettings" t="VisualManagerViewSettings">
+            <n n="StartVisu" />
+            <v n="StartVisu33">"Visualization"</v>
+            <v n="OpenTargetvisu">false</v>
+            <v n="BestFit">false</v>
+            <v n="ClientSizeMode" t="VisualClientSizeMode">AutoDetect</v>
+            <v n="ClientSizeX">2000</v>
+            <v n="ClientSizeY">2000</v>
+            <v n="ExtendedSettings">false</v>
+            <v n="PaintBufferSize">50000</v>
+            <v n="MemorybufferSize">400000</v>
+            <v n="VisuInternal">false</v>
+            <v n="CurrentVisuGlobal">false</v>
+            <v n="FileTransferMode">true</v>
+            <v n="VisuStyle">"Default, 3.1.6.0 (Beckhoff Automation GmbH)"</v>
+            <v n="MaxNumOfClients">100</v>
+            <n n="Language" />
+            <v n="NumpadDialog">"VisuDialogs.Numpad"</v>
+            <v n="KeypadDialog">"VisuDialogs.Keypad"</v>
+            <v n="InputWithLimitsDialog">"VisuDialogs.TextinputWithLimits"</v>
+            <v n="UseInputWithLimits">false</v>
+            <v n="TouchHandlingActive">false</v>
+            <v n="SemiTransparentDrawingActive">true</v>
+            <v n="UpdateColorvariablesAfterActivationDone">true</v>
+            <v n="TransferSvgAndConvertedImages">false</v>
+            <v n="LoginDialog">"VisuUserManagement.VUM_Login"</v>
+            <v n="ChangePasswordDialog">"VisuUserManagement.VUM_ChangePassword"</v>
+            <v n="ChangeConfigDialog">"VisuUserManagement.VUM_UserManagement"</v>
+            <v n="GuidShowChangePasswordDialogFunction">{00000000-0000-0000-0000-000000000000}</v>
+            <v n="GuidShowChangeConfigDialogFunction">{00000000-0000-0000-0000-000000000000}</v>
+            <v n="UseStandardKeyboardHandling">true</v>
+            <v n="PaintDeactiveElementsGrayedOut">true</v>
+            <n n="GlobalOpenNumpadKeypadSettings" />
+            <v n="ConvertImages">false</v>
+            <v n="ConversionType">""</v>
+          </o>
+          <o n="RegisterDesc" t="GenericFbDescription">
+            <d n="FbMethods" t="CaseInsensitiveHashtable" ckt="String" cvt="Guid">
+              <v>FB_Init</v>
+              <v>e9edeb25-ff61-4136-90e0-72dc2695e168</v>
+              <v>FB_Reinit</v>
+              <v>fab818ba-d3fe-4f57-b6a5-72d1d9a326f0</v>
+              <v>FB_Exit</v>
+              <v>adeb47fe-8f06-41b0-aff8-aa4b570305ea</v>
+            </d>
+            <v n="FbName">"NotImportant"</v>
+            <v n="FbGuid">{c7a5399b-1810-4216-8944-1b81ac065047}</v>
+          </o>
+          <o n="TargetProperties" t="VisualizationTargetProperties">
+            <n n="AvailableKeys" />
+          </o>
+          <o n="ConfiguredHotkeys" t="HotkeyConfiguration">
+            <v n="IdMin">481037385728L</v>
+            <v n="IdMax">549755813887L</v>
+            <v n="Id">481037385728L</v>
+            <v n="IdMask">549754765312L</v>
+            <v n="IdStep">1048576L</v>
+            <l2 n="Inputs" />
+          </o>
+          <o n="DefInpHandlerGuids" t="GenericFbDescription">
+            <d n="FbMethods" t="CaseInsensitiveHashtable" ckt="String" cvt="Guid">
+              <v>ExecuteLooseCapture</v>
+              <v>e2b28cc6-ebea-482a-a5d2-946b8fdd8fba</v>
+              <v>ExecuteMouseUp</v>
+              <v>f883024a-dfd5-44c6-8625-2907a1d0c6ee</v>
+              <v>Init</v>
+              <v>9804664a-79d1-4e41-9834-aac274d430f1</v>
+              <v>FB_Exit</v>
+              <v>ce0f051d-aeda-4a8a-8bab-71edc189c83e</v>
+              <v>ExecuteMouseDblClick</v>
+              <v>9f10617e-c840-442e-b066-653bbe5eedbe</v>
+              <v>GetElementInfo</v>
+              <v>7b000aa1-b488-4a2a-9a04-3afdf461b99d</v>
+              <v>ExecuteMouseDown</v>
+              <v>4972ae5e-1255-4d33-bc10-c6007db37421</v>
+              <v>FB_Reinit</v>
+              <v>ff721d55-8617-4d6f-b70c-9f7689b121cd</v>
+              <v>Initialize</v>
+              <v>6b1f393c-3003-4d27-82c2-a2a1334d2578</v>
+              <v>ExecuteMouseMove</v>
+              <v>fbe2e43b-9b4c-46f0-a4dd-ac95f30a2b23</v>
+              <v>ExecuteDialogClosed</v>
+              <v>530138de-2552-43bd-819e-7309b27c4957</v>
+              <v>ExecuteKeyUp</v>
+              <v>d1d21d2c-04b0-41f0-aadd-0e3d06e635f4</v>
+              <v>ExecuteKeyDown</v>
+              <v>bf906b57-f20b-4497-8fa0-c8d277c4a88b</v>
+              <v>abstrGetDefaultCursor</v>
+              <v>37606abc-003a-4b24-8b1d-04fcad54843c</v>
+              <v>ExecuteMouseEnter</v>
+              <v>416e2c71-8f74-4b3b-afdf-e7936b33b73b</v>
+              <v>ExecuteMouseLeave</v>
+              <v>7c437667-6fe0-40ec-bf95-3e362d175fc4</v>
+              <v>FB_Init</v>
+              <v>1e5c75ef-fcc7-4028-a4a4-67f0a11e919a</v>
+              <v>ExecuteMouseClick</v>
+              <v>5b8ecdcb-ad40-4499-a494-192cc35d19d2</v>
+            </d>
+            <v n="FbName">"NotImportant"</v>
+            <v n="FbGuid">{b9839052-beda-454d-b278-afa4af3465c7}</v>
+          </o>
+          <n n="InstantiationStorage" />
+          <n n="VisuUserManagement" />
+          <v n="UseLocalUserMgmt">true</v>
+          <v n="UseUserMgmtInPlc">true</v>
+          <n n="RemoteUserMgmtPath" />
+          <n n="FontsConfig" />
+          <n n="FontDownloadConfig" />
+          <n n="VisuInitializationCode" />
+          <n n="FontSettings" />
+          <v n="GuidVisuSettingsPou">{340f216d-f3ae-4740-ad88-419b8fca6ecb}</v>
+          <v n="GuidVisuSettingsPouInit">{d29f2ee6-633e-4c05-8fc9-c320aea19f48}</v>
+          <v n="GuidVisuSettingsPouReInit">{416ba934-979f-4f3d-8d5d-cea03ab4fcc6}</v>
+          <v n="GuidVisuSettingsPouBoolMethod">{2a0f98da-9175-46d1-b2b5-092e675b7296}</v>
+          <v n="GuidVisuSettingsPouDIntMethod">{a103b6de-7654-43bc-bf9a-de8a809a9a9d}</v>
+          <v n="GuidVisuSettingsPouStringMethod">{d512a116-2314-4420-ab10-ef61d305096e}</v>
+          <v n="GuidVisuSettingsPouReservedMethod">{796b07aa-6bcd-4481-a963-9db0a971bb69}</v>
+          <v n="GuidMemManInitPou">{7f20eba1-93bc-421a-b550-203b5319ea2d}</v>
+          <v n="GuidMemManInitPouInit">{93a1b853-b300-4c60-bc4c-935a03dc86e5}</v>
+          <v n="GuidMemManInitPouReInit">{6c2e0d30-bf4f-4c0e-8710-d99e267a0be6}</v>
+          <v n="GuidStartVisuInitPou">{ee134851-1d37-4ee4-b17f-93e82423387d}</v>
+          <v n="GuidStartVisuInitPouInit">{dfaf8af8-0541-4ebd-8c05-e1137166f589}</v>
+          <v n="GuidStartVisuInitPouReInit">{9fdc7f72-d25d-4a32-a7e0-be0f78402393}</v>
+          <v n="GuidVisuGVL0">{5fd6c220-e934-4ddb-9751-244159fd3b1a}</v>
+          <v n="GuidVisuGVL1">{0f8d35c2-c38c-4004-b0f5-0c43ae6b7c25}</v>
+          <v n="GuidVisuGVL2">{0914c8a5-55ef-4f48-b570-8ffa51bc6999}</v>
+          <v n="GuidVisuGVL_3">{93b8088a-27a7-45cd-a520-c5e7a20aba93}</v>
+          <v n="GuidReservedPou">{eca80fa0-5b54-4d3a-977a-8a76d569b036}</v>
+          <v n="GuidVisuGVL3">{c2540438-8689-4d64-8a13-4ee10feed97b}</v>
+          <v n="GuidReservedPouInit">{0ef88fd3-80ee-477b-a1d7-213c96dbb496}</v>
+          <v n="GuidVisuGVL4">{fe7c7464-19d1-4927-b405-4a584f469db1}</v>
+          <v n="GuidVisuGVL5">{200f3a3e-0bbe-43bd-9a1a-57eb3692113d}</v>
+          <v n="GuidLicenseGVL">{114482f3-781f-4fb5-9a24-100de7da2cd5}</v>
+          <v n="GuidGlobalClientManagerGVL">{32db4fe0-d78a-429a-8fd9-dbacd0b33216}</v>
+          <v n="GuidVisuUserMgmtInitPou">{a5960d07-401a-461e-ae43-c7f7b5e2c6b4}</v>
+          <v n="GuidVisuUserMgmtInitPouInit">{932ebc74-d293-43b9-b7d7-204103a550c7}</v>
+          <v n="GuidBeforeCompileCommonGVL">{a578cc19-110c-4933-9920-b9afbd43c19d}</v>
+          <v n="GuidVisuGVL6">{3a4dedb5-e628-4222-a9f8-5351a181ab3b}</v>
+          <v n="GuidReservedPouMethod1">{4581a40d-9cad-42d8-a581-76a3ddf5c5fc}</v>
+          <v n="GuidReservedPouReInit">{302a0c89-38bf-4709-9885-c6d62e383302}</v>
+          <v n="GuidReservedPouMethod0">{7a554e81-0cb8-4908-ae42-1eaaf3876436}</v>
+          <v n="GuidReservedPouMethod2">{7cbfe26b-4adf-4e9a-a41e-856084afdf15}</v>
+        </o>
+      </Data>
+      <TypeList>
+        <Type n="Boolean">System.Boolean</Type>
+        <Type n="CaseInsensitiveHashtable">{7df88604-7ac5-4e36-91c4-55e4fdad3e68}</Type>
+        <Type n="GenericFbDescription">{40d6dd8d-dfd0-493a-8e29-c9a35e1e6539}</Type>
+        <Type n="Guid">System.Guid</Type>
+        <Type n="HotkeyConfiguration">{6b108d46-58af-4e41-a3f4-174d8f160cc4}</Type>
+        <Type n="Int32">System.Int32</Type>
+        <Type n="Int64">System.Int64</Type>
+        <Type n="String">System.String</Type>
+        <Type n="UnicodeSupport">{19611221-ebd3-4607-86d2-9822fbe84c30}</Type>
+        <Type n="VisualClientSizeMode">{c37fe731-4f69-4d98-82fe-4f9aefbe200d}</Type>
+        <Type n="VisualizationTargetProperties">{997fedbb-1888-4256-b61c-2933d8056bfd}</Type>
+        <Type n="VisualManagerObject">{4d3fdb8f-ab50-4c35-9d3a-d4bb9bb9a628}</Type>
+        <Type n="VisualManagerViewSettings">{ec9b2ec6-92a2-4856-be72-7866fb274c64}</Type>
+      </TypeList>
+    </XmlArchive>
+  </VisuManager>
+</TcPlcObject>

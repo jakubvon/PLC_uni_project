@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.9">
+  <POU Name="FB_presne_polohovat" Id="{7d9efe05-a94e-4183-9e8d-3b225bd6f85d}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_presne_polohovat
+VAR_INPUT
+	fPosition: LREAL;
+	bExecute: BOOL;
+END_VAR
+VAR_OUTPUT
+	bBusy: BOOL;
+END_VAR
+VAR
+
+	presne_polohuj: MC_MoveAbsolute;
+	fVelocity: LREAL:=70;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[presne_polohuj(
+	Axis:= gvl.Axis1, 
+	Execute:= bExecute, 
+	Position:= fPosition, 
+	Velocity:= fVelocity,
+	Busy=> bBusy,);]]></ST>
+    </Implementation>
+    <LineIds Name="FB_presne_polohovat">
+      <LineId Id="50" Count="4" />
+      <LineId Id="70" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

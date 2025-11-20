@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.9">
+  <POU Name="FB_aktivuj_osu" Id="{a435d511-4cff-4020-8a0d-153dd6b116b9}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_aktivuj_osu
+VAR_INPUT
+	bEnable: BOOL :=TRUE;
+	fOverride: Real:=100;
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+	aktivuj_osu: MC_Power;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[aktivuj_osu(
+	Axis:= gvl.Axis1, 
+	Enable:= bEnable, 
+	Enable_Positive:= bEnable, 
+	Enable_Negative:= bEnable, 
+	Override:= fOverride);]]></ST>
+    </Implementation>
+    <LineIds Name="FB_aktivuj_osu">
+      <LineId Id="12" Count="4" />
+      <LineId Id="9" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.9">
+  <POU Name="FB_cti_pozici" Id="{a762cb98-05af-4ebb-a335-f62a5180facd}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_cti_pozici
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+	fPosition: LREAL;
+END_VAR
+VAR
+	cti_pozici: MC_ReadActualPosition;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[cti_pozici(
+	Axis:= gvl.Axis1, 
+	Enable:= TRUE,
+	Position=> fPosition);
+	
+gvl.realPozice:= cti_pozici.Position;]]></ST>
+    </Implementation>
+    <LineIds Name="FB_cti_pozici">
+      <LineId Id="11" Count="1" />
+      <LineId Id="17" Count="0" />
+      <LineId Id="9" Count="0" />
+      <LineId Id="20" Count="1" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

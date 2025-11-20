@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.9">
+  <POU Name="FB_csv_zapis" Id="{104a5f7b-4a40-4eca-a6bf-ed9cb3802ea0}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_csv_zapis
+VAR_INPUT
+		
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+
+	// načtení aktuálního času
+	get_time: NT_GetTime;
+	tNacteny_cas: Tc2_Utilities.TIMESTRUCT;
+	sTime:STRING;
+	
+	// otevření souboru pro zápis
+	otevri_soubor	: FB_FileOpen;
+	ePath           : E_OpenPath := PATH_GENERIC; 
+	// zapsání souboru
+	zapis_soubor: FB_FileWrite;
+	//sVlastni_text: STRING(255);
+	sWrite: STRING;
+	
+	// uzavření souboru po zápisu
+	uzavreni_souboru: FB_FileClose;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+get_time(
+	NETID:= '', 
+	START:= gvl.bNactiCas,
+	TMOUT:= , 
+	BUSY=> gvl.bBusyTime, 
+	ERR=> , 
+	ERRID=> ,
+	TIMESTR=> tNacteny_cas);
+	
+sTime:=SYSTEMTIME_TO_STRING(in:=tNacteny_cas );
+	
+sWrite := CONCAT (sTime, CONCAT(' , ',CONCAT(gvl.sVlastni_text,'$N')));
+
+otevri_soubor(
+	sNetId:= '', 
+	sPathName:= 'C:\TwinCAT\CSV_log.csv', 
+	nMode:= 4, 
+	ePath:= ePath, 
+	bExecute:= gvl.bOpen_file,
+	tTimeout:= , 
+	bBusy=> gvl.bBusy_otevirani, 
+	bError=> , 
+	nErrId=> , 
+	hFile=> );
+	
+zapis_soubor(
+	sNetId:= '', 
+	hFile:= otevri_soubor.hFile, 
+	pWriteBuff:= ADR(sWrite) , 
+	cbWriteLen:= INT_TO_UINT(LEN(sWrite)), 
+	bExecute:= gvl.bZapis_do_souboru,
+	tTimeout:= , 
+	bBusy=> gvl.bBusyZapis, 
+	bError=>, 
+	nErrId=> , 
+	cbWrite=>);
+
+
+uzavreni_souboru(
+	sNetId:= '', 
+	hFile:= otevri_soubor.hFile, 
+	bExecute:= gvl.bZavri_soubor,
+	tTimeout:= , 
+	bBusy=> gvl.bBusyZavirani, 
+	bError=> , 
+	nErrId=> );]]></ST>
+    </Implementation>
+    <LineIds Name="FB_csv_zapis">
+      <LineId Id="103" Count="0" />
+      <LineId Id="26" Count="36" />
+      <LineId Id="100" Count="0" />
+      <LineId Id="63" Count="6" />
+      <LineId Id="9" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>
